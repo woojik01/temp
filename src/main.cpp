@@ -49,8 +49,9 @@ int main(int argc, char** argv) {
 
     const character::Mesh model = character::buildCharacter();
     const std::filesystem::path objPath = outputDirectory / "character.obj";
-    if (!character::exportObj(model, objPath.string())) {
-        std::cerr << "Failed to export OBJ and MTL files.\n";
+    const std::filesystem::path glbPath = outputDirectory / "character.glb";
+    if (!character::exportObj(model, objPath.string()) || !character::exportGlb(model, glbPath.string())) {
+        std::cerr << "Failed to export OBJ, MTL, and GLB files.\n";
         return 1;
     }
 
@@ -70,6 +71,7 @@ int main(int argc, char** argv) {
 
     std::cout << "Created " << model.vertices.size() << " vertices and " << model.faces.size() << " triangles.\n";
     std::cout << "Model: " << objPath << '\n';
+    std::cout << "GLB: " << glbPath << '\n';
     std::cout << "Previews: " << outputDirectory << '\n';
     return 0;
 }

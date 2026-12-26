@@ -68,5 +68,6 @@ public:
 
 Mesh buildCharacter();
 bool exportObj(const Mesh& mesh, const std::string& objPath);
+bool exportGlb(const Mesh& mesh, const std::string& path);
 
 }

@@ -1,6 +1,6 @@
 # C++ Procedural Character Model
 
-업로드한 정면·측면·후면 참고 이미지의 특징을 바탕으로 만든 C++17 절차적 3D 캐릭터 모델입니다. 외부 라이브러리 없이 메시 생성, 재질, OBJ 내보내기, Z-buffer 소프트웨어 렌더링, PNG 저장까지 포함합니다.
+업로드한 정면·측면·후면 참고 이미지의 특징을 바탕으로 만든 C++17 절차적 3D 캐릭터 모델입니다. 외부 라이브러리 없이 메시 생성, 재질, OBJ/MTL·GLB 내보내기, Z-buffer 소프트웨어 렌더링, PNG 저장까지 포함합니다.
 
 ## 모델 특징
 
@@ -29,13 +29,14 @@ make run
 실행 결과:
 
 - `output/character.obj`: 3D 메시
-- `output/character.mtl`: 재질 정의
+- `output/character.mtl`: OBJ 재질 정의
+- `output/character.glb`: 재질이 포함된 GLB 2.0 바이너리
 - `output/preview.png`: 3/4 뷰
 - `output/front.png`: 정면
 - `output/side.png`: 측면
 - `output/back.png`: 후면
 
-OBJ와 MTL은 Blender, Maya, Three.js 등 표준 OBJ를 지원하는 도구에서 불러올 수 있습니다. `src/mesh.cpp`의 `buildCharacter()`에서 비율, 색상, 머리 모양과 의상 형태를 수정할 수 있습니다.
+`assets/character.glb`는 바로 내려받아 쓸 수 있도록 미리 생성한 GLB 파일입니다. OBJ/MTL과 GLB는 Blender, Three.js 등 해당 형식을 지원하는 3D 도구에서 불러올 수 있습니다. `src/mesh.cpp`의 `buildCharacter()`에서 비율, 색상, 머리 모양과 의상 형태를 수정할 수 있습니다.
 
 ## 요구사항
 
